@@ -1,0 +1,32 @@
+﻿# Environment
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+vendor/
+node_modules/
+
+# Cache
+.phpunit.cache/
+.pytest_cache/
+
+# Logs
+storage/logs/*
+!storage/logs/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Build
+build/
+dist/
+
+# Coverage
+coverage/
+.coverage

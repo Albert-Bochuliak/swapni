@@ -1,0 +1,25 @@
+﻿<?php
+
+define("LARAVEL_START", microtime(true));
+
+require_once __DIR__ . "/vendor/autoload.php";
+
+/** @var \Illuminate\Container\Container $app */
+$app = require_once __DIR__ . "/bootstrap/app.php";
+
+$command = $argv[1] ?? null;
+
+if ($command === null || in_array($command, ['help', '-h', '--help'], true)) {
+    fwrite(STDOUT, "Available commands:" . PHP_EOL);
+    fwrite(STDOUT, "  orders:sync    Synchronize orders and create shipments" . PHP_EOL);
+    exit(0);
+}
+
+if ($command === 'orders:sync') {
+    $syncCommand = $app->make(\App\Console\Commands\SyncOrdersCommand::class);
+    exit($syncCommand->handle());
+}
+
+fwrite(STDERR, "Unknown command: {$command}" . PHP_EOL);
+fwrite(STDERR, "Try: php artisan --help" . PHP_EOL);
+exit(1);
